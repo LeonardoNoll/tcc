@@ -1,0 +1,21 @@
+# LaTeX temporary files
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.dvi
+*.ps
+*.pdf
+
+# Biber/biblatex temporary files
+*.bcf
+*.run.xml
+
+# Log file
+*.log
