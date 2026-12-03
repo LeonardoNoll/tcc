@@ -1,151 +1,54 @@
-% Documento principal do modelo de artigo acadêmico do IFRS/POA
-% Autor: Rodrigo Prestes Machado
-% URL: https://github.com/rodrigoprestesmachado/tcc
-% Licença: CC0 1.0 Universal
-%
-% Normas ABNT consultadas na última atualização deste modelo (para dúvidas,
-% ver os links de rodapé espalhados pelo texto):
-%   - ABNT NBR 6022:2018 (confirmada em 2023) - Artigo científico
-%     https://www2.ufrb.edu.br/bcet/images/NBR_6022-2018.pdf
-%   - ABNT NBR 14724:2024 (versão corrigida 2025) - Trabalhos acadêmicos
-%     https://vigilanciasanitaria.prefeitura.rio/wp-content/uploads/sites/84/2025/10/ABNT-NBR-14724-2025-informacao-e-documentacao-trabalho-academico.pdf
-%   - ABNT NBR 10520:2023 - Citações em documentos
-%     https://coc.fiocruz.br/wp-content/uploads/2024/03/Abnt_nbr_10520_2023.pdf
-%   - ABNT NBR 6023:2025 - Referências
-%     https://www.eca.usp.br/sites/default/files/2025-06/NBR%206023_2025.pdf
-%   - ABNT NBR 6028:2021 - Resumo, resenha e recensão
-%     https://universidadeniltonlins.com.br/wp-content/uploads/2021/09/6028-Resumo-atualizada-em-18.05.2021-.pdf
-%   - Catálogo oficial da ABNT (compra/consulta institucional):
-%     https://www.abntcatalogo.com.br/
-%   - biblatex-abnt (estilo de citação/referência usado neste modelo):
-%     https://github.com/abntex/biblatex-abnt
-\documentclass[
-	article,			% indica que é um artigo acadêmico
-	12pt,				% tamanho da fonte (IFRS/ABNT: 12 pt no corpo do texto)
-	oneside,			% para impressão apenas no recto. Oposto a twoside
-	a4paper,			% tamanho do papel.
-	english,			% idioma adicional para hifenização
-	brazil,				% o último idioma é o principal do documento
-	sumario=tradicional
-]{abntex2}
+\documentclass[12pt,a4paper]{article}
 
-% Pacotes básicos para esse template
-% Helvetica como substituto tipográfico da Arial (IFRS: Arial ou Times New Roman)
-\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
-\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
-\usepackage{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\setSpacing{1.15}					% Espaçamento de 1,15 entre linhas (conforme modelo docx do IFRS)
-\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
-\usepackage{nomencl} 			% Lista de simbolos
-\usepackage{color}				% Controle das cores
-\usepackage{graphicx}			% Inclusão de gráficos
-\usepackage{mathptmx}			% Times New Roman, usado apenas no bloco de título/autoria (via \rmfamily)
-\usepackage{courier}			% Courier New, usado apenas no e-mail do bloco de título/autoria (via \ttfamily)
-\usepackage{microtype} 			% para melhorias de justificação (carregado após as fontes acima)
-\usepackage{fancyhdr}           % Pacote para cabeçalhos e rodapés
-\usepackage{caption}			% Permite \caption* (sem numeração automática), usado nos Anexos/Apêndices
+% -------------------------------------------------
+% Configuração do documento
+% Compilação: pdfLaTeX + BibTeX (Overleaf)
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{left=3cm,right=2cm,top=2.5cm,bottom=2.5cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\usepackage[round,authoryear]{natbib}
 
-% Títulos de seção na mesma família e tamanho do corpo do texto (Arial/Helvetica,
-% 12 pt), conforme o modelo docx do IFRS.
-% Seções (nível 0): Arial 12, negrito.
-\renewcommand{\ABNTEXsectionfont}{\sffamily\bfseries}
-\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
-% Subseções (nível 1): Arial 12, sem negrito.
-\renewcommand{\ABNTEXsubsectionfont}{\sffamily\mdseries}
-\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
-% Subsubseções (nível 2): Arial 12, sem negrito.
-\renewcommand{\ABNTEXsubsubsectionfont}{\sffamily\mdseries}
-\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.15em}
+\newcommand{\fonte}[1]{\par\vspace{0.2em}{\footnotesize Fonte: #1}}
 
-% Legendas de figuras, tabelas e quadros em fonte 10 (IFRS/ABNT). Legendas e a
-% linha de "Fonte:" (via \fonte) que cabem em uma única linha são centralizadas
-% em relação à página -- o que as alinha visualmente com a figura/tabela/quadro,
-% já que estes também são centralizados com \centering. Apenas legendas que
-% ultrapassam uma linha (e por isso quebram) ficam alinhadas à esquerda da
-% margem do texto (singlelinecheck=true, padrão do pacote caption, é o que
-% viabiliza esse comportamento).
-\captionnamefont{\ABNTEXfontereduzida}
-\captiontitlefont{\ABNTEXfontereduzida}
-\captionsetup{justification=raggedright}
-
-% Citações e referências via biblatex-abnt (Biber), em conformidade com as
-% normas ABNT NBR 6023:2025 (referências) e ABNT NBR 10520:2023 (citações).
-% Documentação: https://github.com/abntex/biblatex-abnt
-\usepackage{csquotes}			% Aspas conforme o idioma (recomendado pelo biblatex)
-\usepackage[backend=biber, style=abnt, backref=true]{biblatex}
-\addbibresource{referencias.bib}
-
-% ABNT NBR 10520:2023: o sobrenome do autor na citação não é mais exibido
-% em CAIXA ALTA, e sim em caixa alta/baixa (ex.: Silva, 2023).
-\renewcommand*{\mkbibnamefamily}[1]{#1}
-
-% Pacotes úteis
-\usepackage{tabularx}
-\usepackage{square} % Pacote para quadros ABNT
-
-% Configurações do pacote fancyhdr
-\renewcommand{\headrulewidth}{0pt} % Remove a linha no topo da página
-\fancyhf{}
-\pagestyle{fancy}
-\fancyfoot[R]{\thepage}
+\title{\textbf{Desenvolvimento de um Experimento para Laboratório Virtual Experimental para o Ensino de Bioquímica e Microbiologia Bucal para Estudantes de Odontologia}}
+\author{Leonardo Noll Cruz\\
+\small Orientador: Marcelo Augusto Rauh Schmitt\\
+\small Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Sul (IFRS)\\
+\small Campus Porto Alegre\\
+\small Av. Cel. Vicente, 281, Porto Alegre -- RS -- Brasil\\
+\small \texttt{leonoll8@hotmail.com} \quad \texttt{marcelo.schmitt@poa.ifrs.edu.br}}
+\date{}
 
 \begin{document}
-\thispagestyle{fancy}
-\pagestyle{fancy}
+\maketitle
 
-{\rmfamily
-% Nota: usa-se \centerline em vez do ambiente center com \\ porque, nesta
-% combinação abntex2/memoir + mathptmx, a quebra de linha do ambiente center
-% reinicia a família da fonte para o padrão (sans-serif) a partir da segunda
-% linha em diante.
-\centerline{\fontsize{16}{19.2}\selectfont\textbf{Desenvolvimento de um Experimento para  Laboratório Virtual Experimental para o ensino de Bioquímica e Microbiologia Bucal para Estudantes de Odontologia}}
-\vspace{0.8cm}
-\centerline{\normalsize\textbf{Trabalho de Conclusão do Curso de}}
-\centerline{\textbf{Tecnologia em Sistemas Para Internet}}
-\vspace{1cm}
-\centerline{\textbf{Leonardo Noll Cruz}}
-\centerline{\textbf{Orientador(a): Marcelo Augusto Rauh Schmitt}}
-\vspace{0.8cm}
-\centerline{Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Sul (IFRS)}
-\centerline{Campus Porto Alegre}
-\centerline{Av Cel Vicente, 281, Porto Alegre – RS – Brasil}
-\centerline{\ttfamily\small leonoll8@hotmail.com, marcelo.schmitt@poa.ifrs.edu.br}
-}
+\begin{center}
+\small Trabalho executado com recursos do Edital PROPPI Nº 09/2025/ Bolsa PIBIC-Af/IFRS/CNPq
+\end{center}
 
-\section*{RESUMO}
-\begin{SingleSpace}
-    As atividades laboratoriais são fundamentais para a formação em Odontologia,
-     porém sua realização pode ser limitada pela disponibilidade de 
-     infraestrutura, materiais e tempo para repetição dos experimentos.
-      Nesse contexto, laboratórios virtuais podem atuar como ferramentas 
-      complementares ao ensino presencial, permitindo que 
-      estudantes pratiquem procedimentos em ambientes digitais 
-      interativos. Este trabalho apresenta o desenvolvimento de 
-      um experimento laboratorial virtual pertencente a uma pesquisa 
-      mais ampla realizada em parceria estabelecida entre o Campus Porto Alegre 
-      do  Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do 
-      Sul e a Faculdade de Odontologia da Universidade Federal do Rio Grande do 
-      Sul. O objetivo é a implementação de um laboratório virtual para aferição 
-      da atividade enzimática da saliva. Foi utilizada a metodologia 
-      \textit{Design Science Research} (DSR) para orientar a construção 
-      iterativa do artefato. A implementação foi realizada com o motor de jogos
-       GameMaker, escolhido por sua adequação ao desenvolvimento de aplicações
-        bidimensionais interativas. Como resultado deste recorte da pesquisa
-         mais ampla, foi implementado o experimento denominado Atividade 
-         Enzimática - Amilase Salivar, disponível no item Saliva/Nível 2, em
-          https://labim.poa.ifrs.edu.br. A avaliação realizada por especialista
-           na área de Odontologia indicou que o laboratório virtual representa 
-           corretamente o que é realizado no laboratório físico. Embora não seja
-            escopo deste artigo, espera-se que o laboratório virtual contribua 
-            como recurso complementar ao ensino de Bioquímica e Microbiologia, 
-            permitindo maior familiarização dos estudantes com procedimentos 
-            laboratoriais antes da realização das atividades presenciais.
-\end{SingleSpace}
+\begin{abstract}
+As atividades laboratoriais são fundamentais para a formação em Odontologia, porém sua realização pode ser limitada pela disponibilidade de infraestrutura, materiais e tempo para repetição dos experimentos. Nesse contexto, laboratórios virtuais podem atuar como ferramentas complementares ao ensino presencial, permitindo que estudantes pratiquem procedimentos em ambientes digitais interativos. Este trabalho apresenta o desenvolvimento de um experimento laboratorial virtual pertencente a uma pesquisa mais ampla realizada em parceria estabelecida entre o Campus Porto Alegre do Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Sul e a Faculdade de Odontologia da Universidade Federal do Rio Grande do Sul. O objetivo é a implementação de um laboratório virtual para aferição da atividade enzimática da saliva. Foi utilizada a metodologia Design Science Research (DSR) para orientar a construção iterativa do artefato. A implementação foi realizada com o motor de jogos GameMaker, escolhido por sua adequação ao desenvolvimento de aplicações bidimensionais interativas. Como resultado deste recorte da pesquisa mais ampla, foi implementado o experimento denominado Atividade Enzimática -- Amilase Salivar, disponível no item Saliva/Nível 3, em \url{https://labim.poa.ifrs.edu.br}. A avaliação realizada por especialista na área de Odontologia indicou que o laboratório virtual representa corretamente o que é realizado no laboratório físico. Embora não seja escopo deste artigo, espera-se que o laboratório virtual contribua como recurso complementar ao ensino de Bioquímica e Microbiologia, permitindo maior familiarização dos estudantes com procedimentos laboratoriais antes da realização das atividades presenciais.
+\end{abstract}
 
-\noindent\textbf{Palavras-Chave:} Laboratório Virtual. \textit{Game Engine}. Odontologia. Bioquímica. Microbiologia.
+\noindent\textbf{Palavras-chave:} Laboratório Virtual. Game Engine. Odontologia. Bioquímica. Microbiologia.
 
-\section{INTRODUÇÃO}
+\section{Introdução}
 
 As disciplinas de Bioquímica e Microbiologia desempenham papel fundamental na formação de estudantes de Odontologia, fornecendo conhecimentos necessários para a compreensão de processos biológicos, metabólicos e microbiológicos relacionados à saúde bucal. Além da fundamentação teórica, essas áreas dependem da realização de atividades práticas em laboratório, permitindo que os estudantes desenvolvam habilidades relacionadas à manipulação de equipamentos, execução de protocolos experimentais e interpretação de resultados.
 
@@ -155,141 +58,158 @@ Sob este contexto, laboratórios virtuais (LV) têm sido utilizados como artefat
 
 Apesar do crescente interesse por laboratórios virtuais em diferentes áreas do conhecimento, a literatura apresenta uma lacuna especificamente na representação de Bioquímica e Microbiologia no contexto da Odontologia através de laboratórios virtuais. Isso pode ser percebido na seção deste artigo que trata de trabalhos relacionados. Essa lacuna evidencia a necessidade de desenvolver e investigar ferramentas que atendam às particularidades da formação odontológica e que possam atuar como complemento às atividades laboratoriais tradicionais.
 
-A fim de analisar a efetividade de um laboratório virtual nas áreas de Bioquímica e Microbiologia para alunos de Odontologia, foi criado um grupo de pesquisa que, dentre outras atividades, está desenvolvendo uma plataforma digital denominada LaBiM (Laboratório Virtual de Bioquímica e Microbiologia). Trata-se de um projeto de pesquisa que une o Campuso Porto Alegre do Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Sul (IFRS) e a Faculdade de Odontologia da Universidade Federal do Rio Grande do Sul (UFRGS).  
+A fim de analisar a efetividade de um laboratório virtual nas áreas de Bioquímica e Microbiologia para alunos de Odontologia, foi criado um grupo de pesquisa que, dentre outras atividades, está desenvolvendo uma plataforma digital denominada LaBiM (Laboratório Virtual de Bioquímica e Microbiologia). Trata-se de um projeto de pesquisa que une o Campus Porto Alegre do Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Sul (IFRS) e a Faculdade de Odontologia da Universidade Federal do Rio Grande do Sul (UFRGS).
 
-A ampla pesquisa foi iniciada ainda em 2025 com objetivo principal de investigar uma questão pedagógica.  Todavia, este artigo trata especificamente da investigação do desenvolvimento do experimento denominado Atividade Enzimática - Amilase Salivar, cujo artefato lógico foi criado ao longo do ano de 2026, durante as disciplinas de Trabalho de Conclusão de Curso 1 e 2. Há aqui, portanto, um recorte de uma pesquisa maior, cujo objetivo passa a ser exclusivamente a a implementação de um laboratório virtual para aferição da atividade enzimática da saliva. A hipótese restrita a esse trabalho é de que é possível desenvolver o laboratório em questão lançando mão de um motor de jogo denominado GameMaker e que tal software pode atender aos requisitos trazidos pelas professoras da Faculdade de Odontologia inseridas na pesquisa e que estão contidos no apêndice 1 (********* Tem de criar o apêndice 1 e colocar o diagrama lá ****).
+A ampla pesquisa foi iniciada ainda em 2025 com objetivo principal de investigar uma questão pedagógica. Todavia, este artigo trata especificamente da investigação do desenvolvimento do experimento denominado Atividade Enzimática -- Amilase Salivar, cujo artefato lógico foi criado ao longo do ano de 2026, durante as disciplinas de Trabalho de Conclusão de Curso 1 e 2. Há aqui, portanto, um recorte de uma pesquisa maior, cujo objetivo passa a ser exclusivamente a implementação de um laboratório virtual para aferição da atividade enzimática da saliva. A hipótese restrita a esse trabalho é de que é possível desenvolver o laboratório em questão lançando mão de um motor de jogo denominado GameMaker e que tal software pode atender aos requisitos trazidos pelas professoras da Faculdade de Odontologia inseridas na pesquisa e que estão contidos no apêndice 1.
 
-A seção 2 apresenta o referencial teórico utilizado; a seção 3, os trabalhos relacionados ao tema; na seção 4 está descrita a metodologia; depois seguem o sistema propriamente dito e o cronograma. Na versão final, o cronograma será substituído pelas conclusões.
-\section{REFERENCIAL TEÓRICO}
+A seção 2 apresenta o referencial teórico utilizado; a seção 3, os trabalhos relacionados ao tema; na seção 4 está descrita a metodologia; depois seguem o sistema propriamente dito e as considerações finais.
 
-A fim de desenvolver o trabalho de forma científicamente embasada, buscou-se referenciais a respeito do que são laboratórios virtuais, 
+\section{Referencial Teórico}
 
-c
-\section{METODOLOGIA}
+A fim de desenvolver o trabalho de forma cientificamente embasada, buscou-se referenciais a respeito do que são laboratórios virtuais.
 
-\textbf{Dicas:} A metodologia detalha o caminho percorrido para responder à
-sua pergunta de pesquisa. É fundamental que o texto descreva de forma clara e
-concisa os objetivos do estudo, os procedimentos adotados, a abordagem
-(qualitativa, quantitativa) e os instrumentos utilizados para produção de
-dados.
+\subsection{Definição e Caracterização dos Laboratórios Virtuais}
 
-Entre os elementos deve constar o desenvolvimento do sistema, detalhando sua
-implementação de forma clara e objetiva. Caso necessário, os requisitos
-funcionais e não funcionais podem ser apresentados para contextualizar o
-funcionamento do sistema e justificar as escolhas técnicas.
+Objetos Digitais de Aprendizagem (ODA), como definidos por Alexandre e Barros (2020), são artefatos digitais que auxiliam no processo de ensino e na aprendizagem, sendo aplicáveis presencialmente ou à distância. Diversos elementos cotidianos podem ser considerados ODAs se aplicados no contexto de ensino, tais como: vídeos, músicas, simulações, softwares educacionais e jogos. O LaBiM insere-se na categoria de Laboratório Virtual por suas características que espelham a experiência em laboratório.
 
-Recomenda-se a inclusão de um esquema ilustrativo da arquitetura do sistema,
-facilitando a compreensão da sua estrutura e organização. Por fim, é
-essencial descrever os métodos de verificação e/ou validação utilizados para
-garantir a qualidade do sistema, especificando os critérios adotados para
-aferir os aspectos desejados, como desempenho, segurança, usabilidade ou
-conformidade com os requisitos definidos.
+O LV é uma plataforma digital (Amaral et al., 2011) que tem como característica a capacidade de simular aspectos de um mundo real por meio de um mundo virtual, proporcionando a interatividade do usuário com o mundo virtual (Zara, 2011; Herpich e Tarouco, 2016). Dessa forma, o uso do LV permite simular variadas etapas da execução de um experimento, manipulando, controlando e modificando dados e variáveis (Melo e Osso Jr., 2008). O uso desse Laboratório Virtual vem assumindo destaque no campo dos recursos tecnológicos educacionais disponíveis para o processo de ensino e aprendizagem das Ciências da Natureza por possibilitar a realização de modelos experimentais através de simulação virtual. Segundo Gregório, Oliveira e Matos (2016), os simuladores são ferramentas computacionais que possuem grande potencial para a promoção do processo de aprendizagem por meio da motivação e interação dos estudantes e professores.
 
-\section{RESULTADOS E DISCUSSÃO}
+A abordagem \textit{drag and drop} (arrastar e soltar) consiste em uma técnica de interação direta na qual o usuário seleciona um objeto na interface gráfica, arrasta-o até uma posição ou elemento de destino e o solta para executar uma ação. Esse paradigma é amplamente empregado em aplicações interativas por aproximar a interação digital da manipulação de objetos do mundo real, tornando o uso do sistema mais intuitivo e reduzindo a necessidade de comandos textuais ou sequências complexas de ações. No LaBiM, e mais especificamente no experimento desenvolvido, essa abordagem foi adotada para representar procedimentos laboratoriais de forma fiel, permitindo que os estudantes manipulem virtualmente equipamentos, reagentes e materiais da mesma maneira que fariam em um laboratório físico. Dessa forma, ações como mover recipientes, utilizar pipetas, posicionar instrumentos e transferir substâncias são realizadas por meio da interação de arrastar e soltar, contribuindo para uma experiência de aprendizagem mais intuitiva e alinhada às práticas laboratoriais.
 
-\textbf{Dicas:} A seção de Resultados e Discussão deve apresentar os dados
-obtidos na verificação e/ou validação do sistema, destacando aqueles mais
-relevantes para responder às perguntas e atender aos objetivos da pesquisa.
-A organização dos resultados deve seguir uma ordem lógica, alinhada à
-Metodologia, garantindo clareza na análise.
+\subsection{O Laboratório Virtual no Contexto Educativo e Pedagógico}
 
-Além de descrever os achados, essa seção deve interpretá-los e
-relacioná-los ao referencial teórico, comparando-os com estudos anteriores
-para identificar padrões, implicações e possíveis explicações. Gráficos,
-tabelas e figuras podem ser utilizados para ilustrar as descobertas de forma
-objetiva e facilitar a compreensão. Por fim, a discussão deve contextualizar
-os resultados, apontando limitações do estudo, contribuições para a área e
-direções para pesquisas futuras, sempre com embasamento nos dados
-apresentados.
+Sob a ótica de Valente (2013), a partir do momento em que as tecnologias passam a ser aplicadas como ferramentas cognitivas, precisam estar integradas às atividades curriculares que os discentes desenvolvem. A interação direta com o objeto de estudo (os experimentos) permite uma melhor assimilação do material pedagógico explorado através da Aprendizagem Baseada em Investigação (Lopes et al., 2017, p. 2).
 
-\section{CONSIDERAÇÕES PARCIAIS OU FINAIS}
+Sob a ótica construtivista de Piaget (2007), as estruturas de aprendizado são diretamente influenciadas pela interação dentre o sujeito e meio que, neste contexto, aplica-se na interação entre aluno e laboratório físico ou virtual. Através do contato com o meio, o aluno pode integrar suas experiências à sua performance laboral e aprendizagem.
 
-\textbf{Dicas:} As considerações finais devem destacar como o trabalho
-contribui para o avanço do conhecimento na área, indo além da simples
-repetição do resumo ou listagem de resultados. Essa seção deve apresentar
-uma justificativa científica clara, indicando a relevância dos achados e
-suas possíveis aplicações ou extensões. Além disso, é recomendado sugerir
-pesquisas futuras e experimentos complementares que possam aprofundar os
-resultados obtidos. As conclusões podem ser tanto gerais quanto
-específicas, sempre alinhadas aos objetivos estabelecidos na introdução,
-garantindo uma síntese coerente e impactante do estudo \cite{Borja2021}.
+Vygotsky (2007) dirá que a interação do aluno com outros indivíduos tem grande influência na aprendizagem. O psicólogo introduz o conceito de Zona de Desenvolvimento Proximal (ZDP), caracterizado pela distância entre o nível de desenvolvimento real, dado pela capacidade de resolução de problemas de maneira autônoma, e o desenvolvimento potencial, dado pela capacidade de resolução de problemas sob a tutela de um orientador melhor capacitado. O LV atua como ferramenta mediadora e auxiliar na interação entre discente e docente, favorecendo a autonomia do estudante na construção de conhecimentos significativos (Amaral et al., 2011; Beraldo, Oliveira e Stringhini, 2021).
 
-% Referências
-% Elaboradas conforme a ABNT NBR 6023:2025. Norma completa em:
-% https://www.eca.usp.br/sites/default/files/2025-06/NBR%206023_2025.pdf
-\nocite{Sommerville2011}
-\vspace{\baselineskip}
-\printbibliography[title={REFERÊNCIAS}]
+\subsection{Suplementação e Complementaridade à Prática Laboratorial Física}
 
-\noindent SOBRENOME DO AUTOR, Nome do autor. \textbf{Título do livro}:
-subtítulo. Cidade de Edição: Editora, ano de publicação.
+No currículo do curso de Odontologia da UFRGS, está prevista a realização de uma série de experimentos práticos em laboratório. Tal exigência acentua as limitações materiais das instituições de ensino. Os custos associados à implantação e manutenção de um laboratório capacitado para a realização das experiências necessárias podem implicar a ausência ou escassez dos materiais utilizados (reagentes, equipamentos, EPIs) (De Assis et al., 2021). Somados a isso, estão os custos e riscos de segurança oriundos do manuseio de materiais, ou execução de instruções incorretas durante a experiência.
 
-\bigskip
+Nesse contexto, o laboratório virtual atua de maneira complementar às aulas teóricas e práticas, permitindo a visualização de fenômenos abstratos e a interação dinâmica com o objeto de estudo. Entende-se que o treinamento pré-laboratorial possibilita a capacitação prévia do discente, potencialmente reduzindo riscos biológicos e custos associados ao uso indevido de equipamentos físicos (Beraldo, Oliveira e Stringhini, 2021). Além disso, a natureza digital do LV permite o acesso assíncrono, a repetição ilimitada das etapas e a investigação de diferentes cenários sem restrição de tempo (Guaita e Gonçalves, 2014; Melo e Osso Jr., 2008).
 
-\noindent SOBRENOME DO AUTOR, Nome do autor. Título do capítulo de livro.
-In: \textbf{Título do Livro}. Cidade de Edição: Editora, ano de publicação.
-p. XX-XX.
+\subsubsection{Precisão e Controle de Variáveis}
 
-\bigskip
+A investigação de cenários experimentais no ambiente virtual se torna viável mediante o controle preciso e reprodutível das variáveis envolvidas na reação, permitindo ao estudante acompanhar passo a passo os resultados das etapas do protocolo.
 
-\noindent SOBRENOME DO AUTOR, Nome do Autor. Título do artigo científico.
-\textbf{Título da Revista}. v. X, n. X, Cidade de Edição: Editora [se
-houver], p. XX-XX, ano de publicação.
+\subsection{Motor de jogos}
 
-\bigskip
+Segundo Anderson et al. (2008), um motor de jogos (\textit{game engine}) pode ser entendido como um conjunto de ferramentas e módulos de software reutilizáveis responsáveis pelos aspectos genéricos da execução de um jogo, distinguindo-se dos elementos específicos que definem seu comportamento e conteúdo. Em termos práticos, trata-se de uma plataforma de desenvolvimento que centraliza funcionalidades comuns a diferentes jogos, criando uma camada de abstração que permite que desenvolvedores concentrem esforços na implementação dos comportamentos e das características específicas de cada projeto.
 
-\noindent Para outras referências, consultar \textbf{NORMAS DA ABNT EM
-VIGOR}.
+Conforme as características apontadas anteriormente, os motores de jogos oferecem uma infraestrutura de software composta por recursos reutilizáveis que simplificam o desenvolvimento de aplicações interativas. No contexto de laboratórios virtuais, essas ferramentas permitem que o desenvolvedor concentre esforços na implementação das regras e procedimentos específicos de cada experimento, enquanto funcionalidades como gerenciamento de objetos, renderização gráfica, interfaces, detecção de eventos e animações são fornecidas pelo próprio motor.
 
-\clearpage
-\begin{center}
-    \textbf{ANEXO A -- PROCESSO SCRUM}
-\end{center}
+A literatura demonstra que motores de jogos vêm sendo empregados com sucesso no desenvolvimento de aplicações científicas e educacionais em áreas como Química e Biologia (Pantoja Neto et al., 2025; Connolly et al., 2012; Miyamoto et al., 2019). Estudos utilizando o Unity3D evidenciam que recursos originalmente desenvolvidos para jogos, como renderização em tempo real, gerenciamento de objetos e ambientes de edição visual, contribuem para reduzir o esforço de implementação, facilitar a prototipação e acelerar o desenvolvimento de aplicações interativas. Essas características também são desejáveis no desenvolvimento do LaBiM, uma vez que a construção dos experimentos envolve a modelagem de procedimentos laboratoriais, a interação contínua do usuário com equipamentos e reagentes e sucessivos ciclos de refinamento realizados em conjunto com especialistas da área de Odontologia. Nesse contexto, a escolha do motor de jogos mais adequado torna-se um aspecto importante do projeto.
 
-\begin{figure}[h]
-    \centering
-    % Insira aqui a imagem do Anexo A, por exemplo:
-    % \includegraphics[width=0.6\textwidth]{imgs/anexoA.png}
-    \caption*{Figura A1 -- Processo Scrum}
-    \label{fig:anexoA}
-    \fonte{Sommerville (2011).}
+\section{Trabalhos Relacionados}
+
+Nesta etapa do trabalho, foi realizada a pesquisa no Portal da Capes utilizando a Língua Portuguesa. Dois termos foram utilizados para a pesquisa:
+
+\begin{enumerate}
+\item \texttt{odontologia and ("laboratório virtual" or "laboratórios virtuais" or "lab virtual" or "labs virtuais")}
+\item \texttt{(bioquímica OR microbiologia) AND ("laboratório virtual" OR "laboratórios virtuais" OR "lab virtual" OR "labs virtuais")}
+\end{enumerate}
+
+A primeira consulta não retornou nenhum resultado, demonstrando certo ineditismo na pesquisa. A segunda pesquisa retornou dois artigos. As mesmas consultas foram realizadas utilizando-se a Língua Inglesa. Novamente, a primeira não retornou qualquer resultado e a segunda trouxe 132 resultados.
+
+Nesta versão do artigo, são analisados os dois trabalhos resultantes da pesquisa em Língua Portuguesa. Pretende-se ainda analisar o resultado do idioma inglês para a versão final do artigo.
+
+Na literatura internacional em Língua Inglesa, destaca-se o trabalho de Makransky, Thisgaard e Gadegaard (2016), que avaliou o uso de um laboratório virtual de microbiologia como preparação prévia para atividades práticas de semeadura de bactérias em placas de ágar. Os autores demonstraram que os estudantes preparados pelo ambiente virtual obtiveram desempenho prático no laboratório físico equivalente aos preparados por tutoriais presenciais, além de registrarem ganhos significativos em conhecimento técnico, motivação e autoeficácia.
+
+O trabalho de De Assis et al. (2021) apresenta um laboratório virtual para estudo de bioquímica no contexto da obesidade. Os autores concluíram que o uso de ``ferramenta tecnológica, com simulações, permitiu que os estudantes desenvolvessem etapas de um processo investigativo e melhor compreendessem os conteúdos abordados, contribuindo no fomento de novas aprendizagens''. Foi utilizado o laboratório da plataforma PhET\footnote{Disponível em: \url{https://phet.colorado.edu/pt_BR/simulation/legacy/eating-and-exercise}. Acesso em: 25 jun. 2026.}. De fato, considerando que um laboratório virtual emula o que ocorre em um laboratório real, o que o artigo traz é o uso de uma simulação do que ocorre no corpo e não do que ocorre em um laboratório. Assim, não é possível fazer uma correspondência entre a presente investigação e aquela.
+
+Portanto, não foram encontrados trabalhos investigativos em Língua Portuguesa que investiguem o uso de laboratórios virtuais para Odontologia e tampouco para as áreas específicas de Microbiologia e Bioquímica. Existem, isso sim, algumas ferramentas disponíveis na internet\footnote{Disponível em: \url{https://about.labxchange.org/featured/virtual-lab-simulations}. Acesso em: 25 jun. 2026.}.
+
+\section{Metodologia}
+
+Este trabalho corresponde a uma pesquisa aplicada em que se deseja construir um artefato educacional com vistas a colaborar para o processo educativo de alunos de Odontologia. É importante ressaltar que o presente TCC é apenas parte de uma pesquisa mais ampla e, portanto, nem todos os passos aqui descritos pertencem a este contexto específico. O objetivo geral da pesquisa ampla é determinar se um laboratório virtual nas áreas de bioquímica e microbiologia pode contribuir no processo de ensino e aprendizagem de alunos de graduação no curso de Odontologia. Desta forma, são fases da pesquisa:
+
+\begin{enumerate}
+\item a determinação de que experimentos devem ser implementados;
+\item o desenvolvimento dos experimentos escolhidos;
+\item o teste dos experimentos desenvolvidos com professores especialistas;
+\item o refinamento dos experimentos desenvolvidos a partir da avaliação dos professores especialistas;
+\item o teste dos experimentos desenvolvidos com alunos;
+\item o refinamento dos experimentos desenvolvidos a partir da avaliação dos alunos.
+\end{enumerate}
+
+Obviamente, o item 5 demanda aprovação em comitê de ética de pesquisa. No entanto, isto não é objeto deste trabalho já que será realizado através dos pesquisadores da Faculdade de Odontologia da UFRGS e este trabalho inclui somente o desenvolvimento de um experimento (item 2), o teste deste experimento por professor especialista (item 3) e o refinamento a partir da avaliação do especialista (item 4). O experimento foi, obviamente, definido pelos professores de Odontologia.
+
+Utilizou-se a metodologia denominada DSR (Design Science Research) ao longo do projeto. De acordo com Hevner (2007), a DSR é um paradigma de pesquisa que visa à melhora do ambiente real por meio da construção e validação iterativa de artefatos inovadores e dos processos para construí-los, integrando o rigor científico do conhecimento existente às necessidades práticas identificadas.
+
+O desenvolvimento foi realizado a partir das coordenadas das professoras de Odontologia que fazem parte do grupo de pesquisa. Após a determinação dos requisitos de cada experimento, a simulação foi desenvolvida utilizando-se o motor de jogos GameMaker. A escolha do GameMaker para o desenvolvimento do LaBiM foi motivada pelas características do projeto, que consiste em um laboratório virtual bidimensional baseado na interação do usuário com equipamentos, materiais e reagentes por meio do mouse, especificamente através da abordagem \textit{drag and drop}. Como o foco da aplicação está na simulação de procedimentos laboratoriais, e não na construção de ambientes tridimensionais complexos, o GameMaker disponibiliza os recursos necessários para implementação das funcionalidades do sistema, incluindo gerenciamento de objetos, eventos, interfaces gráficas e animações, permitindo que o desenvolvimento fosse concentrado na modelagem dos experimentos e nos aspectos pedagógicos da aplicação.
+
+Durante esse desenvolvimento, houve múltiplas interações com as duas professoras para correções de design e comportamento dos objetos. O GameMaker favoreceu o processo iterativo de desenvolvimento adotado neste trabalho, possibilitando a rápida prototipação e o refinamento contínuo das funcionalidades a partir das validações realizadas pelas especialistas da área de Odontologia. Sua curva de aprendizagem reduzida e a possibilidade de exportação para navegadores também contribuíram para sua escolha, permitindo disponibilizar o laboratório virtual de forma acessível aos estudantes e facilitando futuras expansões do ambiente.
+
+Esta metodologia permitiu um desenvolvimento ágil e robusto uma vez que o artefato vai sendo construído com uma equipe multidisciplinar que permitiu a constante validação inicial, com sucessivos refinamentos. A validação final do produto, no escopo deste projeto foi realizada pelas professoras de Odontologia que consideraram o artefato adequado a partir da última revisão.
+
+\section{O experimento desenvolvido}
+
+O experimento desenvolvido tem como objetivo avaliar a atividade da enzima amilase salivar. Inicialmente, o aluno utiliza a saliva estimulada coletada anteriormente, centrifuga a amostra e prepara os tubos de ensaio contendo água destilada, solução de amido e iodo, além dos tubos destinados aos controles experimentais. Em seguida, a saliva centrifugada é diluída e adicionada a uma solução de amido previamente aquecida em banho-maria, iniciando a reação enzimática. Durante a reação, o aluno coleta alíquotas da mistura em intervalos regulares de dois minutos e as transfere para tubos contendo iodo, interrompendo a reação em cada instante de coleta. Ao final, as alterações de coloração observadas são comparadas com os controles e registradas em uma tabela, permitindo identificar o consumo progressivo do amido pela ação da amilase salivar e, consequentemente, avaliar sua atividade enzimática.
+
+Este experimento está disponível em \url{https://labim.poa.ifrs.edu.br} sob o nome de Atividade Enzimática no grupo denominado Saliva (Nível 2). O código está inserido no projeto mais amplo, é público e pode ser acessado em \url{https://github.com/LeonardoNoll/simulador-de-laboratorio}.
+
+Para implementação foram utilizadas:
+
+\begin{itemize}
+\item \textbf{Criação e edição de sprites:} elaboração e vetorização de artefatos visuais 2D representando vidrarias (tubos de ensaio, béquer, pipetas), equipamentos (centrífuga, banho-maria) e reagentes (solução de amido, iodo e saliva), mantendo proporção visual adequada para a bancada;
+\item \textbf{Funcionalidades nativas do GameMaker:} utilização dos recursos nativos do motor para gerenciamento de salas (\textit{rooms}), renderização de objetos, controle de profundidade de camadas (\textit{depth}), detecção de colisão e manipulação de objetos via \textit{drag and drop};
+\item \textbf{Programação em GML (GameMaker Language):} desenvolvimento de scripts para o controle de estados da reação enzimática, medição do tempo de incubação, simulação da variação gradual de cor na reação amido/iodo e atualização dinâmica da ficha de anotações do estudante.
+\end{itemize}
+
+A Figura~\ref{fig:bancada} apresenta a tela inicial do experimento de Atividade Enzimática. Na bancada virtual, estão dispostos os equipamentos e insumos necessários para a realização do protocolo: centrífuga para separação do sobrenadante da saliva, banho-maria para controle de temperatura, estantes com tubos de ensaio, pipetas Pasteur e os reagentes (solução de amido e solução de iodo). No menu superior, encontram-se o botão de instruções pedagógicas, o cronômetro de reação e a ficha virtual para anotação e registro de dados pelo estudante.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figuras/figura1_bancada.jpg}
+\caption{Tela inicial do experimento de Atividade Enzimática.}
+\label{fig:bancada}
+\fonte{Elaborado pelos autores (2026).}
 \end{figure}
 
-\clearpage
-\begin{center}
-    \textbf{ANEXO B -- DESENVOLVIMENTO DE PROTÓTIPO}
-\end{center}
+O procedimento experimental é executado pelo estudante seguindo as etapas descritas a seguir:
 
-\begin{figure}[h]
-    \centering
-    % Insira aqui a imagem do Anexo B, por exemplo:
-    % \includegraphics[width=0.6\textwidth]{imgs/anexoB.png}
-    \caption*{Figura B1 -- Processo de desenvolvimento de protótipo}
-    \label{fig:anexoB}
-    \fonte{Sommerville (2011).}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Preparo da amostra:} o estudante arrasta o tubo contendo saliva estimulada até a centrífuga para separar o sobrenadante;
+\item \textbf{Montagem dos tubos:} com a pipeta virtual, alíquotas de água e solução de amido são adicionadas aos tubos de ensaio na estante;
+\item \textbf{Aquecimento prévio:} os tubos são levados ao banho-maria para atingir a temperatura ideal de ação da amilase salivar;
+\item \textbf{Início da reação e cronometragem:} adiciona-se a saliva ao tubo com amido, disparando o temporizador do sistema. Em intervalos regulares (2, 4, 6, 8 e 10 minutos simulados), o estudante retira alíquotas da mistura e as adiciona à placa com iodo;
+\item \textbf{Viragem de cor e registro:} observa-se a mudança de cor da mistura (do azul-escuro/intenso até tons amarelados, indicando a hidrólise completa do amido) e preenche-se a tabela da ficha de anotações.
+\end{enumerate}
+
+A Figura~\ref{fig:reacao} ilustra a evolução visual da reação enzimática no decorrer do tempo simulado.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figuras/figura2_reacao.jpg}
+\caption{Evolução da viragem de cor na reação da amilase salivar com o iodo.}
+\label{fig:reacao}
+\fonte{Elaborado pelos autores (2026).}
 \end{figure}
 
-\clearpage
-\begin{center}
-    \textbf{APÊNDICE A -- DIAGRAMA DE CASOS DE USO}
-\end{center}
+\section{Considerações finais}
 
-\begin{figure}[h]
-    \centering
-    % Insira aqui a imagem do Apêndice A (casos de uso de vendas), por exemplo:
-    % \includegraphics[width=0.6\textwidth]{imgs/apendiceA1.png}
-    \caption*{Figura A1 -- Diagrama de casos de uso de vendas}
-    \label{fig:apendiceA1}
-    \fonte{Elaborado pelo Autor (2025).}
+No que diz respeito ao escopo deste trabalho que é parte de uma investigação maior, pode-se afirmar que foi possível desenvolver um experimento para laboratório virtual de Bioquímica e Microbiologia de forma satisfatória. A efetividade pedagógica ainda deverá ser testada no âmbito da pesquisa maior e não era objetivo do que se apresentou aqui. No entanto, resta claro que algumas escolhas levaram ao atingimento do objetivo proposto.
+
+Em primeiro lugar, a configuração de uma equipe multidisciplinar que incluiu o autor como especialista em desenvolvimento de software e professoras especialistas na área fim do laboratório foi fundamental para um ritmo adequado. Em segundo lugar, a metodologia com sucessivas análises e refinamentos permitiu que o produto chegasse a um estágio de qualidade aceitável pelas especialistas e não fosse apenas o resultado de uma impressão do autor. Por último, o uso do motor de jogos agilizou o processo de desenvolvimento, evitando que estruturas já existentes nestas plataformas tivessem de ser recriadas.
+
+Vislumbra-se como trabalho futuro o teste pedagógico do experimento integrado com todo o laboratório desenvolvido já desde 2025.
+
+\appendix
+\section*{Apêndice 1 -- Diagrama de Requisitos do Laboratório Virtual}
+A figura apresentada a seguir contém o diagrama de requisitos funcionais e pedagógicos estabelecido pelas professoras especialistas da Faculdade de Odontologia da UFRGS.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\textwidth]{figuras/figura3_diagrama.png}
+\caption{Diagrama de requisitos do experimento de Atividade Enzimática.}
+\label{fig:requisitos}
+\fonte{Elaborado pelos autores (2026).}
 \end{figure}
 
-\begin{figure}[h]
-    \centering
-    % Insira aqui a imagem do Apêndice A (casos de uso de estoque), por exemplo:
-    % \includegraphics[width=0.6\textwidth]{imgs/apendiceA2.png}
-    \caption*{Figura A2 -- Diagrama de casos de uso de estoque}
-    \label{fig:apendiceA2}
-    \fonte{Elaborado pelo Autor (2025).}
-\end{figure}
+\nocite{*}
+\bibliographystyle{plainnat}
+\bibliography{referencias}
 
 \end{document}
